@@ -1,97 +1,90 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Contact Manager App
 
-# Getting Started
+A React Native application for managing contacts with features like adding, updating, deleting, and favoriting contacts. Includes search, sorting, and persistent storage using AsyncStorage.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+# Features
 
-## Step 1: Start Metro
+Add, edit, and delete contacts
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+Mark contacts as favorites
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+Search contacts by name, email, or company
 
-```sh
-# Using npm
-npm start
+Sort contacts by name, company, or recently added
 
-# OR using Yarn
-yarn start
-```
+Persistent storage using AsyncStorage
 
-## Step 2: Build and run your app
+Fully responsive UI with accessibility considerations
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+Tech Stack
 
-### Android
+React Native
 
-```sh
-# Using npm
-npm run android
+React Navigation (Stack Navigator)
 
-# OR using Yarn
-yarn android
-```
+AsyncStorage for local persistence
 
-### iOS
+Functional components with hooks (useState, useEffect, useCallback, useMemo)
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+Custom components: CustomInput, CustomButton, ContactListItem
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+# Prerequisites
 
-```sh
-bundle install
-```
+Node.js (>= 18.x recommended)
 
-Then, and every time you update your native dependencies, run:
+npm or Yarn
 
-```sh
-bundle exec pod install
-```
+React Native CLI
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+Android Studio (for Android) or Xcode (for iOS)
 
-```sh
-# Using npm
-npm run ios
+Emulator or physical device for testing
 
-# OR using Yarn
-yarn ios
-```
+Getting Started
+1. Clone the repository
+git clone <repository-url>
+cd contact-manager-app
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+2. Install dependencies
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+Using npm:
 
-## Step 3: Modify your app
+npm install
 
-Now that you have successfully run the app, let's make changes!
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+Or using Yarn:
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+yarn install
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+3. Start Metro bundler
+npx react-native start
 
-## Congratulations! :tada:
+4. Run on Android
+npx react-native run-android
 
-You've successfully run and modified your React Native App. :partying_face:
+5. Run on iOS
+npx react-native run-ios
 
-### Now what?
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+Make sure you have the iOS simulator running or a device connected.
 
-# Troubleshooting
+# Folder Structure
+src/
+├─ components/
+│  └─ common/           # Reusable components (CustomInput, CustomButton, etc.)
+├─ screens/
+│  ├─ AddContact/
+│  ├─ ContactDetails/
+│  └─ ContactList/
+├─ styles/              # Global colors, fonts, spacing
+└─ utils/               # ContactContext, helper functions, sample data
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+# Accessibility & Performance
 
-# Learn More
+Accessible labels for all buttons and inputs
 
-To learn more about React Native, take a look at the following resources:
+Keyboard-aware inputs for better usability
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Memoization and useCallback to optimize rendering for lists
+
+Pull-to-refresh and FlatList optimizations
